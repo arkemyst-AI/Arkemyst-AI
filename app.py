@@ -123,43 +123,183 @@ def webhook():
     return "EVENT_RECEIVED", 200
 
 
+def detect_language(text):
+
+    if re.search(r"[\u0E80-\u0EFF]", text):
+        return "lo"
+
+    if re.search(r"[\u0E00-\u0E7F]", text):
+        return "th"
+
+    if re.search(r"[\u1000-\u109F\uAA60-\uAA7F\uA9E0-\uA9FF]", text):
+        return "my"
+
+    if re.search(r"[\uAC00-\uD7AF\u1100-\u11FF]", text):
+        return "ko"
+
+    if re.search(r"[\u3400-\u4DBF\u4E00-\u9FFF]", text):
+        return "zh"
+
+    if re.search(
+        r"[ăâđêôơưàáảãạằắặầấậèéẻẽẹ"
+        r"ềếệìíỉĩịòóỏõọồốộờớợùúủũụ"
+        r"ừứựỳýỷỹỵ]",
+        text.lower()
+    ):
+        return "vi"
+
+    if any(word in text.lower() for word in [
+        "xin chao", "xin chào", "cam on",
+        "xet nghiem", "bao nhieu"
+    ]):
+        return "vi"
+
+    return "en"
+
+
 def reply(text):
 
-    value = str(text).lower()
+    value = str(text).lower().strip()
+    lang = detect_language(value)
+
+    print("[LANGUAGE]", lang, flush=True)
+
+    responses = {
+
+        "th": {
+            "greeting":
+                "สวัสดีครับ ยินดีต้อนรับสู่ Arkemyst AI\n"
+                "สนใจสอบถามบริการตรวจรายการใดครับ",
+            "price":
+                "กรุณาระบุรายการตรวจที่สนใจ "
+                "เพื่อให้เจ้าหน้าที่แจ้งราคาปัจจุบันครับ",
+            "nipt":
+                "สนใจสอบถาม NIPT Genome Wide "
+                "ด้านราคา แพ็กเกจ หรือการเตรียมตัวครับ",
+            "default":
+                "ได้รับข้อความแล้วครับ "
+                "กรุณาระบุบริการตรวจที่สนใจ"
+        },
+
+        "lo": {
+            "greeting":
+                "ສະບາຍດີ ຍິນດີຕ້ອນຮັບສູ່ Arkemyst AI\n"
+                "ທ່ານສົນໃຈກວດຫຍັງ?",
+            "price":
+                "ກະລຸນາລະບຸລາຍການກວດ "
+                "ເພື່ອໃຫ້ພະນັກງານແຈ້ງລາຄາ",
+            "nipt":
+                "ທ່ານສົນໃຈສອບຖາມ NIPT Genome Wide "
+                "ກ່ຽວກັບລາຄາ ແພັກເກັດ "
+                "ຫຼື ການກຽມຕົວກ່ອນກວດ?",
+            "default":
+                "ໄດ້ຮັບຂໍ້ຄວາມແລ້ວ "
+                "ກະລຸນາລະບຸລາຍການກວດທີ່ສົນໃຈ"
+        },
+
+        "zh": {
+            "greeting":
+                "您好！欢迎使用 Arkemyst AI。\n"
+                "请问您想咨询哪项医学检验服务？",
+            "price":
+                "请提供您感兴趣的检测项目，"
+                "工作人员将为您提供最新价格。",
+            "nipt":
+                "请问您想了解 NIPT Genome Wide "
+                "的价格、检测套餐还是检测前准备？",
+            "default":
+                "已收到您的消息，请告知您感兴趣的检测项目。"
+        },
+
+        "my": {
+            "greeting":
+                "မင်္ဂလာပါ။ Arkemyst AI မှ ကြိုဆိုပါတယ်။\n"
+                "မည်သည့် ဓာတ်ခွဲစစ်ဆေးမှုကို "
+                "စိတ်ဝင်စားပါသလဲ။",
+            "price":
+                "စိတ်ဝင်စားသော စစ်ဆေးမှုအမျိုးအစားကို "
+                "ဖော်ပြပေးပါ။ ဝန်ထမ်းမှ "
+                "လက်ရှိဈေးနှုန်းကို အသိပေးပါမည်။",
+            "nipt":
+                "NIPT Genome Wide စစ်ဆေးမှု၏ "
+                "ဈေးနှုန်း၊ အစီအစဉ် သို့မဟုတ် "
+                "ကြိုတင်ပြင်ဆင်မှုကို သိလိုပါသလား။",
+            "default":
+                "သင့်စာကို လက်ခံရရှိပါပြီ။ "
+                "စိတ်ဝင်စားသော စစ်ဆေးမှုကို ဖော်ပြပေးပါ။"
+        },
+
+        "en": {
+            "greeting":
+                "Hello! Welcome to Arkemyst AI.\n"
+                "Which laboratory test are you interested in?",
+            "price":
+                "Please specify the test you are interested "
+                "in so our staff can provide the current price.",
+            "nipt":
+                "Would you like to know about NIPT Genome Wide "
+                "pricing, packages, or test preparation?",
+            "default":
+                "Thank you for your message. "
+                "Please specify the laboratory service "
+                "you are interested in."
+        },
+
+        "ko": {
+            "greeting":
+                "안녕하세요! Arkemyst AI입니다.\n"
+                "어떤 검사에 관심이 있으신가요?",
+            "price":
+                "관심 있는 검사 항목을 알려주시면 "
+                "담당자가 현재 가격을 안내해 드리겠습니다.",
+            "nipt":
+                "NIPT Genome Wide 검사 가격, "
+                "검사 패키지 또는 준비 사항이 궁금하신가요?",
+            "default":
+                "메시지를 받았습니다. "
+                "관심 있는 검사 항목을 알려주세요."
+        },
+
+        "vi": {
+            "greeting":
+                "Xin chào! Chào mừng đến với Arkemyst AI.\n"
+                "Bạn quan tâm đến xét nghiệm nào?",
+            "price":
+                "Vui lòng cho biết xét nghiệm bạn quan tâm "
+                "để nhân viên báo giá hiện tại.",
+            "nipt":
+                "Bạn muốn tìm hiểu về giá, gói xét nghiệm "
+                "hay chuẩn bị trước khi xét nghiệm "
+                "NIPT Genome Wide?",
+            "default":
+                "Chúng tôi đã nhận được tin nhắn. "
+                "Vui lòng cho biết xét nghiệm bạn quan tâm."
+        }
+    }
 
     if any(word in value for word in [
-        "สวัสดี", "hello", "hi", "ສະບາຍດີ"
+        "ราคา", "เท่าไหร่", "price", "cost",
+        "how much", "ລາຄາ", "ເທົ່າໃດ",
+        "价格", "多少钱", "费用",
+        "ဈေး", "စျေး", "ဘယ်လောက်",
+        "가격", "얼마", "비용",
+        "giá", "bao nhiêu", "bao nhieu"
     ]):
-        return (
-            "สวัสดีครับ ยินดีต้อนรับสู่ Arkemyst AI\n"
-            "สนใจสอบถามบริการตรวจทางห้องปฏิบัติการ"
-            "รายการใดครับ"
-        )
+        return responses[lang]["price"]
 
     if any(word in value for word in [
-        "ราคา", "price", "ລາຄາ"
+        "nipt", "genome", "นิฟ", "无创", "无创产前"
     ]):
-        return (
-            "กรุณาระบุรายการตรวจที่สนใจ "
-            "เพื่อให้เจ้าหน้าที่แจ้งราคาปัจจุบันครับ"
-        )
+        return responses[lang]["nipt"]
 
     if any(word in value for word in [
-        "nipt", "genome", "นิฟ"
-    ]):
-        return (
-            "สนใจสอบถาม NIPT Genome Wide "
-            "ด้านใดครับ เช่น แพ็กเกจ ราคา "
-            "หรือการเตรียมตัว"
-        )
+        "สวัสดี", "hello", "ສະບາຍດີ",
+        "你好", "您好", "မင်္ဂလာပါ",
+        "안녕하세요", "xin chào", "xin chao"
+    ]) or value in ["hi", "hey"]:
+        return responses[lang]["greeting"]
 
-    return (
-        "ได้รับข้อความแล้วครับ\n"
-        "กรุณาระบุบริการหรือรายการตรวจที่สนใจ"
-    )
-
-
-def send_message(sender, text):
+    return responses[lang]["default"]
 
     if not PAGE_ACCESS_TOKEN or not GRAPH_API_VERSION:
         print(
