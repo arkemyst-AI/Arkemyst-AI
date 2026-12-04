@@ -13,6 +13,12 @@ APP_SECRET = os.getenv("APP_SECRET", "")
 GRAPH_API_VERSION = os.getenv("GRAPH_API_VERSION", "")
 
 print("[STARTUP] Arkemyst AI Python v2", flush=True)
+print("[CHECK] Secret length:", len(APP_SECRET), flush=True)
+print("[CHECK] Extra whitespace:",
+      APP_SECRET != APP_SECRET.strip(), flush=True)
+print("[CHECK] Hex format:",
+      bool(re.fullmatch(r"[0-9a-fA-F]{32}", APP_SECRET)),
+      flush=True)
 
 
 @app.route("/", methods=["GET"])
