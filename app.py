@@ -1678,6 +1678,446 @@ def send_logo(sender):
 # ==========================================
 
 if __name__ == "__main__":
+    
+# ==========================================
+# ARKEMYST AI - LEGAL PAGES
+# ==========================================
+
+def legal_page(title, content):
+
+    return f"""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1">
+        <title>{title} | Arkemyst AI</title>
+
+        <style>
+            body {{
+                font-family: Arial, sans-serif;
+                background: #f0f7fa;
+                color: #243746;
+                margin: 0;
+                line-height: 1.7;
+            }}
+
+            header {{
+                background: linear-gradient(
+                    135deg, #075985, #059669
+                );
+                color: white;
+                padding: 30px 20px;
+                text-align: center;
+            }}
+
+            main {{
+                max-width: 850px;
+                margin: 25px auto;
+                padding: 30px;
+                background: white;
+                border-radius: 12px;
+            }}
+
+            h2 {{
+                color: #075985;
+            }}
+
+            a {{
+                color: #087ea4;
+            }}
+
+            nav {{
+                padding: 15px;
+                text-align: center;
+                background: #e0f2fe;
+            }}
+
+            footer {{
+                text-align: center;
+                padding: 25px;
+                color: #64748b;
+            }}
+        </style>
+    </head>
+
+    <body>
+
+        <header>
+            <h1>🧬 Arkemyst AI</h1>
+            <p>Atlas Link (Thailand)</p>
+            <p>Medical Laboratory Information Service</p>
+        </header>
+
+        <nav>
+            <a href="/privacy">Privacy Policy</a> |
+            <a href="/terms">Terms of Service</a> |
+            <a href="/data-deletion">Data Deletion</a>
+        </nav>
+
+        <main>
+            <h1>{title}</h1>
+            {content}
+        </main>
+
+        <footer>
+            Arkemyst AI | Atlas Link (Thailand)<br>
+            Contact: thaimediclink@gmail.com
+        </footer>
+
+    </body>
+    </html>
+    """
+
+
+# ==========================================
+# PRIVACY POLICY
+# ==========================================
+
+@app.route("/privacy", methods=["GET"])
+def privacy_policy():
+
+    content = """
+    <p>Last updated: December 5, 2026</p>
+
+    <h2>1. Introduction</h2>
+
+    <p>
+    Arkemyst AI provides automated information
+    about medical laboratory services through
+    Facebook Messenger.
+    This policy explains how information is
+    processed when users interact with our service.
+    </p>
+
+    <h2>2. Information We Process</h2>
+
+    <ul>
+        <li>Messenger user identifiers</li>
+        <li>Messages submitted to the chatbot</li>
+        <li>Language preferences</li>
+        <li>Message identifiers used to prevent duplicate replies</li>
+        <li>Technical and service-related information</li>
+        <li>Contact information voluntarily provided by users</li>
+    </ul>
+
+    <h2>3. Purpose of Processing</h2>
+
+    <p>Information is processed to:</p>
+
+    <ul>
+        <li>Respond to customer inquiries</li>
+        <li>Provide laboratory service information</li>
+        <li>Determine the appropriate response language</li>
+        <li>Maintain service security and reliability</li>
+        <li>Assist with customer support requests</li>
+    </ul>
+
+    <h2>4. Medical Information</h2>
+
+    <p>
+    Arkemyst AI is intended to provide general
+    laboratory service information.
+    Users should not submit medical records,
+    laboratory reports, identification documents,
+    genetic data, or other sensitive personal
+    information through the chatbot.
+    </p>
+
+    <h2>5. Third-Party Services</h2>
+
+    <p>
+    The chatbot uses Meta Messenger and Render
+    hosting services to receive, process and
+    respond to messages.
+    These providers may process information
+    according to their respective privacy policies.
+    Processing may involve servers outside
+    the user's country.
+    </p>
+
+    <h2>6. Data Retention</h2>
+
+    <p>
+    The current chatbot uses temporary server
+    memory for language preferences and
+    duplicate-message prevention.
+    This information may be cleared when
+    the application restarts.
+    </p>
+
+    <p>
+    Messenger conversations, customer support
+    communications and hosting logs may be
+    retained separately according to operational
+    requirements and applicable legal obligations.
+    </p>
+
+    <h2>7. Data Security</h2>
+
+    <p>
+    The application uses HTTPS communication
+    and webhook signature verification.
+    No internet-based service can guarantee
+    absolute security.
+    </p>
+
+    <h2>8. Your Privacy Rights</h2>
+
+    <p>
+    Subject to applicable law, users may request
+    access, correction, deletion or restriction
+    of their personal information, or object
+    to certain processing activities.
+    </p>
+
+    <h2>9. Data Deletion</h2>
+
+    <p>
+    To request deletion of your information,
+    please follow our
+    <a href="/data-deletion">
+    Data Deletion Instructions
+    </a>.
+    </p>
+
+    <h2>10. Contact Us</h2>
+
+    <p>
+    For privacy inquiries, please contact:<br>
+    Atlas Link (Thailand)<br>
+    Arkemyst AI Support<br>
+    Email:
+    <a href="mailto:thaimediclink@gmail.com">
+    thaimediclink@gmail.com
+    </a>
+    </p>
+    """
+
+    return legal_page("Privacy Policy", content)
+
+
+# ==========================================
+# TERMS OF SERVICE
+# ==========================================
+
+@app.route("/terms", methods=["GET"])
+def terms_of_service():
+
+    content = """
+    <p>Last updated: December 5, 2026</p>
+
+    <h2>1. Acceptance of Terms</h2>
+
+    <p>
+    These terms describe the conditions
+    governing the use of Arkemyst AI.
+    If you do not agree with these terms,
+    please discontinue use of the service.
+    </p>
+
+    <h2>2. Description of Service</h2>
+
+    <p>
+    Arkemyst AI is an automated information
+    assistant for medical laboratory services.
+    </p>
+
+    <p>Supported services include:</p>
+
+    <ul>
+        <li>NIPT Genome Wide</li>
+        <li>Allergy 107</li>
+        <li>HPV and Liquid-Based Cytology</li>
+        <li>DNA Relationship Testing</li>
+        <li>General laboratory service inquiries</li>
+    </ul>
+
+    <h2>3. Medical Disclaimer</h2>
+
+    <p>
+    Information provided by Arkemyst AI is
+    intended for general educational and
+    informational purposes only.
+    </p>
+
+    <p>
+    It is not a medical diagnosis,
+    treatment recommendation or substitute
+    for professional medical advice.
+    Users should consult qualified healthcare
+    professionals regarding medical decisions.
+    </p>
+
+    <p>
+    Screening tests are not equivalent to
+    definitive diagnostic tests.
+    </p>
+
+    <h2>4. Emergency Situations</h2>
+
+    <p>
+    Arkemyst AI is not an emergency medical
+    service. In a medical emergency, contact
+    local emergency services or the nearest
+    hospital immediately.
+    </p>
+
+    <h2>5. Prices and Service Availability</h2>
+
+    <p>
+    Test prices, packages, turnaround times,
+    eligibility and availability may change.
+    Please confirm current information with
+    authorized staff before arranging testing.
+    </p>
+
+    <h2>6. User Responsibilities</h2>
+
+    <p>
+    Users should not submit unnecessary
+    sensitive personal information, patient
+    records or confidential laboratory results.
+    The service must not be used for unlawful
+    activities or abuse.
+    </p>
+
+    <h2>7. Service Limitations</h2>
+
+    <p>
+    Automated responses may be incomplete
+    or inaccurate.
+    Service availability may be affected by
+    maintenance, hosting interruptions or
+    third-party platform limitations.
+    </p>
+
+    <h2>8. Privacy</h2>
+
+    <p>
+    Information processing is described in our
+    <a href="/privacy">Privacy Policy</a>.
+    </p>
+
+    <h2>9. Changes to These Terms</h2>
+
+    <p>
+    These terms may be updated to reflect
+    changes to our services, technology
+    or applicable legal requirements.
+    </p>
+
+    <h2>10. Contact Information</h2>
+
+    <p>
+    Atlas Link (Thailand)<br>
+    Arkemyst AI Support<br>
+    Email:
+    <a href="mailto:thaimediclink@gmail.com">
+    thaimediclink@gmail.com
+    </a>
+    </p>
+    """
+
+    return legal_page("Terms of Service", content)
+
+
+# ==========================================
+# USER DATA DELETION
+# ==========================================
+
+@app.route("/data-deletion", methods=["GET"])
+def data_deletion():
+
+    content = """
+    <p>Last updated: December 5, 2026</p>
+
+    <h2>Request Deletion of Your Data</h2>
+
+    <p>
+    Users may request deletion of personal
+    information processed by Arkemyst AI.
+    </p>
+
+    <h2>How to Submit a Request</h2>
+
+    <ol>
+        <li>
+            Send an email to
+            <a href="mailto:thaimediclink@gmail.com">
+            thaimediclink@gmail.com
+            </a>.
+        </li>
+
+        <li>
+            Use the subject:
+            Arkemyst AI Data Deletion Request.
+        </li>
+
+        <li>
+            Provide your Messenger display name
+            and approximate date of interaction.
+        </li>
+
+        <li>
+            Describe the information you wish
+            to have deleted.
+        </li>
+    </ol>
+
+    <h2>Request Verification</h2>
+
+    <p>
+    We may request additional information
+    necessary to verify your identity.
+    Please do not send passwords, medical
+    records or unnecessary identity documents.
+    </p>
+
+    <h2>Deletion Process</h2>
+
+    <p>
+    After verifying the request, we will
+    identify relevant information under our
+    control and delete it where required
+    by applicable law.
+    </p>
+
+    <p>
+    Some information may need to be retained
+    to comply with legal obligations.
+    We will communicate the outcome of your
+    request through the contact channel provided.
+    </p>
+
+    <h2>Facebook Messenger Data</h2>
+
+    <p>
+    Users may also manage or delete their
+    Messenger conversations through Facebook.
+    Information independently retained by Meta
+    is subject to Meta's privacy policies
+    and data management procedures.
+    </p>
+
+    <h2>Contact</h2>
+
+    <p>
+    Arkemyst AI Support<br>
+    Atlas Link (Thailand)<br>
+    Email:
+    <a href="mailto:thaimediclink@gmail.com">
+    thaimediclink@gmail.com
+    </a>
+    </p>
+    """
+
+    return legal_page(
+        "User Data Deletion Instructions",
+        content
+    )
+
 
     app.run(
         host="0.0.0.0",
